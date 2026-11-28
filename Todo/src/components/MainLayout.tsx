@@ -6,20 +6,6 @@ type Todo = {
   text: string;
 };
 
-// function handleAdd() {
-//   return (
-//     <div className="flex justify-between gap-100 border-b border-[#625d5d] py-2">
-//       <div className="flex gap-3 items-center justify-center">
-//         <input type="checkbox" className="cursor-pointer" />
-//         <p>I am here</p>
-//       </div>
-//       <button className="bg-[#F2F4F5] hover:bg-[#ECECEC] p-2 rounded-full cursor-pointer">
-//         <Trash color="red" />
-//       </button>
-//     </div>
-//   );
-// }
-
 export default function MainLayout() {
   const [input, setInput] = useState("");
   const [todos, setTodos] = useState<Todo[]>([]);
