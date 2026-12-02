@@ -26,7 +26,20 @@ export default function Body() {
         {sign : "-", value : "-"},
         {sign : "=", value : "="},
         {sign : "+", value : "+"},
-    ]
+    ];
+
+    const values = [
+        {value: "%"},
+        {value: "7"},
+        {value: "8"},
+        {value: "9"},
+        {value: "4"},
+        {value: "5"},
+        {value: "6"},
+        {value: "1"},
+        {value: "2"},
+        {value: "3"},
+    ];
 
     return (
         <div className="flex justify-center items-center min-h-screen bg-black">
@@ -37,6 +50,20 @@ export default function Body() {
 
                 <div className="grid grid-cols-[1fr_100px] h-140 gap-0.5">
                     <div className="grid grid-cols-3 gap-0.5">
+                        <Button onClick={handleClear} value="AC"/>
+                        <Button value="+/-" />
+                        <Button onClick={() => handleButtonClick("%")} value="%"/>
+                        {values.map((item) => {
+                            return(
+                                <Button key={item.value} onClick={() => handleButtonClick(item.value)!} value={item.value}/>
+                            )
+                        })}
+                        <div className='flex gap-0.5'>
+                            <Button className='px-21.5' onClick={() => handleButtonClick("0")} value={0} />
+                            <Button className='px-11' onClick={() => handleButtonClick(".")} value="." />
+                        </div>
+                    </div>
+                    {/* <div className="grid grid-cols-3 gap-0.5">
                         <Button onClick={handleClear} value="AC" />
                         <Button value="+/-" />
                         <Button onClick={() => handleButtonClick("%")} value="%"/>
@@ -57,9 +84,8 @@ export default function Body() {
                             <Button className='px-21.5' onClick={() => handleButtonClick("0")} value={0} />
                             <Button className='px-11' onClick={() => handleButtonClick(".")} value="." />
                         </div>
-
-                    </div>
-
+                        
+                    </div> */}
                 
                     <div className=" grid grid-col-4 gap-0.5">
                         {ops.map((item) => {
